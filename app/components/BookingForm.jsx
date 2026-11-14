@@ -64,10 +64,14 @@ export default function BookingForm() {
             <select id="service" name="service">
               <option value="">انتخاب کنید...</option>
               <option>مشاوره تخصصی پوست</option>
-              <option>پاک‌سازی تخصصی پوست</option>
-              <option>میکروچنلینگ</option>
-              <option>لایه‌برداری شیمیایی</option>
-              <option>ماساژ مفصلی صورت</option>
+              <option>فیشیال کلاسیک</option>
+              <option>پلاژن تراپی</option>
+              <option>گلد تراپی</option>
+              <option>درماپلینینگ</option>
+              <option>مزوپیل</option>
+              <option>مزونیدلینگ</option>
+              <option>آلگاپیل</option>
+              <option>کربوکسی تراپی</option>
               <option>ثبت‌نام دوره حضوری</option>
               <option>خرید دوره آنلاین</option>
             </select>

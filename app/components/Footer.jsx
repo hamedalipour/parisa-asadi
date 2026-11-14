@@ -37,11 +37,11 @@ export default function Footer() {
           <div>
             <h4>خدمات محبوب</h4>
             <ul className="footer-links">
-              <li><Link href="/services">پاک‌سازی تخصصی پوست</Link></li>
-              <li><Link href="/services">فیشیال سیگنیچر</Link></li>
-              <li><Link href="/services">میکروچنلینگ</Link></li>
-              <li><Link href="/services">ماساژ مفصلی صورت</Link></li>
-              <li><Link href="/services">لایه‌برداری شیمیایی</Link></li>
+              <li><Link href="/services">فیشیال کلاسیک</Link></li>
+              <li><Link href="/services">پلاژن تراپی</Link></li>
+              <li><Link href="/services">گلد تراپی</Link></li>
+              <li><Link href="/services">درماپلینینگ</Link></li>
+              <li><Link href="/services">مزونیدلینگ</Link></li>
             </ul>
           </div>
 
