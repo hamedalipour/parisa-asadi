@@ -49,7 +49,8 @@ export default function MobileBar() {
       </div>
 
       <a href={INSTAGRAM_URL} className="mb-strip" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام پریسا اسدی">
-        <InstaGlyph size={22} />
+        <InstaGlyph size={18} />
+        <span>اینستاگرام پریسا اسدی</span>
       </a>
     </div>
   );

@@ -374,7 +374,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .mb-services { color: #fff; background: linear-gradient(135deg, #D98E9F, #B0567A); }
 
   /* نوار اینستاگرام زیر دکمه‌ها — تمام‌عرض با گرادیان برند اینستاگرام */
-  .mb-strip { display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); color: #fff; padding: 6px 12px; border-radius: 12px; text-decoration: none; transition: opacity 0.2s, transform 0.2s; }
+  .mb-strip { display: flex; align-items: center; justify-content: center; gap: 7px; background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 7px 12px; border-radius: 12px; text-decoration: none; transition: opacity 0.2s, transform 0.2s; }
   .mb-strip:active { transform: scale(0.98); }
 
   /* جا برای نوار در پایین محتوا */
