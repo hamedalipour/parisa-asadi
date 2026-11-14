@@ -370,6 +370,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .mb-course { color: #fff; background: linear-gradient(135deg, #8E937D, var(--sage-deep)); }
   .mb-btn.mb-book { color: #fff; background: linear-gradient(135deg, var(--gold), #92573C); }
   .mb-btn.mb-bale { color: #fff; background: linear-gradient(135deg, var(--primary-dark), #8F5443); }
+  .mb-services { color: #fff; background: linear-gradient(135deg, #D98E9F, #B0567A); }
   .mb-insta { color: #fff; background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
 
   /* جا برای نوار در پایین محتوا */

@@ -22,9 +22,14 @@ const WhiteBag = () => (
 export default function MobileBar() {
   return (
     <div className="mobile-bar" role="navigation" aria-label="عملیات سریع">
-      <Link href="/shop" className="mb-btn mb-shop" aria-label="فروشگاه مراقبت از پوست">
+      <Link href="/shop" className="mb-btn mb-shop" aria-label="فروشگاه محصولات">
         <WhiteBag />
-        <span className="lbl">مراقبت از پوست</span>
+        <span className="lbl">محصولات</span>
+      </Link>
+
+      <Link href="/services" className="mb-btn mb-services">
+        <span className="ico" aria-hidden="true">💆</span>
+        خدمات ما
       </Link>
 
       <Link href="/courses" className="mb-btn mb-course">
