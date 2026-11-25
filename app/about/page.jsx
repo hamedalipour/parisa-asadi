@@ -3,6 +3,8 @@ import Image from "next/image";
 import Reveal from "@/app/components/Reveal";
 import PageHero from "@/app/components/PageHero";
 import JsonLd from "@/app/components/JsonLd";
+import Faq from "@/app/components/Faq";
+import { faqsAbout, faqPageSchema } from "../data/faqs";
 import { WEBSITE as SITE } from "../config";
 
 
@@ -38,6 +40,7 @@ const breadcrumbSchema = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={faqPageSchema(faqsAbout)} />
       <JsonLd data={personSchema} />
       <JsonLd data={breadcrumbSchema} />
 
@@ -94,6 +97,17 @@ export default function AboutPage() {
             <Reveal className="feature" delay={160}><div className="stat-num">۵۰۰+</div><h4>دانشجوی دوره‌ها</h4></Reveal>
             <Reveal className="feature" delay={240}><div className="stat-num">۹۸٪</div><h4>رضایت‌مندی</h4></Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ سریع به سوالات درباره پریسا اسدی</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsAbout} />
         </div>
       </section>
     </>

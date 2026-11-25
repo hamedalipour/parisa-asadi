@@ -3,6 +3,8 @@ import Image from "next/image";
 import Reveal from "@/app/components/Reveal";
 import PageHero from "@/app/components/PageHero";
 import JsonLd from "@/app/components/JsonLd";
+import Faq from "@/app/components/Faq";
+import { faqsShop, faqPageSchema } from "../data/faqs";
 import AddToCartButton from "@/app/components/AddToCartButton";
 import { PRODUCTS } from "../data/products";
 import { WEBSITE as SITE } from "../config";
@@ -47,6 +49,7 @@ const fa = (n) => n.toLocaleString("fa-IR");
 export default function ShopPage() {
   return (
     <>
+      <JsonLd data={faqPageSchema(faqsShop)} />
       {productSchema.map((s, i) => (
         <JsonLd key={i} data={s} />
       ))}
@@ -117,6 +120,17 @@ export default function ShopPage() {
               <p>برای خریدهای بالای ۵۰۰ هزار تومان.</p>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ سریع به سوالات فروشگاه</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsShop} />
         </div>
       </section>
     </>

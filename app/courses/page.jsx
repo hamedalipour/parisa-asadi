@@ -3,6 +3,8 @@ import Image from "next/image";
 import Reveal from "@/app/components/Reveal";
 import PageHero from "@/app/components/PageHero";
 import JsonLd from "@/app/components/JsonLd";
+import Faq from "@/app/components/Faq";
+import { faqsCourses, faqPageSchema } from "../data/faqs";
 import { WEBSITE as SITE } from "../config";
 
 
@@ -113,6 +115,7 @@ const breadcrumbSchema = {
 export default function CoursesPage() {
   return (
     <>
+      <JsonLd data={faqPageSchema(faqsCourses)} />
       <JsonLd data={courseSchema} />
       <JsonLd data={breadcrumbSchema} />
 
@@ -210,6 +213,17 @@ export default function CoursesPage() {
               <p>تمرین روی مانکن در دوره‌های حضوری.</p>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ سریع به سوالات دوره‌های آموزشی</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsCourses} />
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ["*.vercel.run"],
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
@@ -22,6 +23,9 @@ const nextConfig = {
       },
     ];
   },
+
+  // اجازه هیدریشن React در پیش‌نمایش عمومی (دامنه *.vercel.run)
+  allowedDevOrigins: ["*.vercel.run"],
 
   images: {
     // تبدیل خودکار عکس‌های سنگین به WebP برای سرعت و سئوی بهتر

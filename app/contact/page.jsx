@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/app/components/PageHero";
 import JsonLd from "@/app/components/JsonLd";
+import Faq from "@/app/components/Faq";
+import { faqsContact, faqPageSchema } from "../data/faqs";
 import BookingForm from "@/app/components/BookingForm";
 import Reveal from "@/app/components/Reveal";
 import {
@@ -60,6 +62,7 @@ const breadcrumbSchema = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={faqPageSchema(faqsContact)} />
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={breadcrumbSchema} />
 
@@ -106,6 +109,17 @@ export default function ContactPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ سریع به سوالات تماس و نوبت‌دهی</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsContact} />
         </div>
       </section>
     </>

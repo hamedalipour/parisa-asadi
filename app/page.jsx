@@ -5,44 +5,14 @@ import JsonLd from "./components/JsonLd";
 import AddToCartButton from "./components/AddToCartButton";
 import { PHONE_FA, ADDRESS_FA, BALE_BOOKING_URL, PHONE_TEL, WEBSITE as SITE } from "./config";
 import { productById } from "./data/products";
+import Faq from "./components/Faq";
+import { faqsHome, faqPageSchema } from "./data/faqs";
 
 export const metadata = {
   title: "پریسا اسدی | خدمات فیشیال پوست، فروشگاه محصولات و آموزش تخصصی",
   description:
     "کلینیک تخصصی فیشیال پوست پریسا اسدی؛ فیشیال کلاسیک، پلاژن تراپی، مزونیدلینگ، کربوکسی تراپی، فروشگاه محصولات اورجینال مراقبت از پوست و آموزش فیشیال حضوری و آنلاین (ضبط‌شده). رزرو نوبت آنلاین.",
   alternates: { canonical: SITE },
-};
-
-// داده ساخت‌یافته سطح سایت (سئو) — نسخهٔ کامل در layout.jsx تعریف شده است
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "هزینه فیشیال پوست چقدر است؟",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "هزینه فیشیال پوست در کلینیک پریسا اسدی بسته به نوع خدمت و شرایط پوست شما متفاوت است و پس از مشاوره تخصصی اعلام می‌شود. برای مشاهده نرخ به صفحه خدمات مراجعه کنید.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "آیا دوره‌های آموزشی آنلاین یا ضبط‌شده دارید؟",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "بله. ما هم دوره‌های حضوری و هم دوره‌های آنلاین (ضبط‌شده) به زبان فارسی داریم که در هر زمان و مکان قابل مشاهده هستند و همراه با پشتیبانی مدرس ارائه می‌شوند.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "برای رزرو نوبت چه کنم؟",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `از طریق صفحه تماس و نوبت‌دهی فرم را پر کنید یا با شماره ${PHONE_FA} تماس بگیرید. کارشناسان ما برای مشاوره رایگان با شما تماس می‌گیرند.`,
-      },
-    },
-  ],
 };
 
 const SERVICES = [
@@ -128,7 +98,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={productsSchema} />
-      <JsonLd data={faqSchema} />
+      <JsonLd data={faqPageSchema(faqsHome)} />
 
       <section className="signature-band">
         <div className="sig">Parisa Asadi</div>
@@ -336,6 +306,18 @@ export default function HomePage() {
               <div className="who">نگار ح. <small>خریدار محصولات پوستی</small></div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* سوالات پرتکرار */}
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ <em>سریع</em> به سوالات شما</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsHome} />
         </div>
       </section>
     </>

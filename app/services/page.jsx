@@ -3,6 +3,8 @@ import Image from "next/image";
 import Reveal from "@/app/components/Reveal";
 import PageHero from "@/app/components/PageHero";
 import JsonLd from "@/app/components/JsonLd";
+import Faq from "@/app/components/Faq";
+import { faqsServices, faqPageSchema } from "../data/faqs";
 import { WEBSITE as SITE } from "../config";
 
 
@@ -110,6 +112,7 @@ const breadcrumbSchema = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={faqPageSchema(faqsServices)} />
       <JsonLd data={serviceListSchema} />
       <JsonLd data={breadcrumbSchema} />
 
@@ -154,6 +157,17 @@ export default function ServicesPage() {
               <Link href="/contact" className="btn btn-gold">دریافت مشاوره رایگان</Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#fff" }}>
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">سوالات پرتکرار</div>
+            <h2>پاسخ سریع به سوالات خدمات</h2>
+            <div className="underline" />
+          </div>
+          <Faq items={faqsServices} />
         </div>
       </section>
     </>
