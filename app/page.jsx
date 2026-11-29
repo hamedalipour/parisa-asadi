@@ -244,15 +244,17 @@ export default function HomePage() {
           <div className="grid grid-3">
             {PRODUCTS.map((p, i) => (
               <Reveal key={p.id} className="card product-card" delay={i * 80}>
-                <div className="card-img">
+                <Link href={`/shop/${p.id}`} className="card-img" aria-label={p.name}>
                   <Image src={p.img} alt={p.name} width={p.w} height={p.h} sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw" />
-                </div>
+                </Link>
                 <div className="card-body">
                   <span className="rating">★★★★★</span>
                   {p.brand && p.brand !== "پریسا اسدی" && (
                     <span className="tag">{p.brand}</span>
                   )}
-                  <h3>{p.name}</h3>
+                  <h3>
+                    <Link href={`/shop/${p.id}`}>{p.name}</Link>
+                  </h3>
                   <div className="card-meta">
                     <span className="price">
                       {p.price.toLocaleString("fa-IR")} <small>تومان</small>

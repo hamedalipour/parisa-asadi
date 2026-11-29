@@ -1,21 +1,21 @@
 import "./globals.css";
-import { Vazirmatn, Great_Vibes } from "next/font/google";
+import localFont from "next/font/local";
 import SiteChrome from "./components/SiteChrome";
 import Footer from "./components/Footer";
 import { INSTAGRAM_URL, WEBSITE as SITE_URL } from "./config";
-// فونت‌های گوگل با بهینه‌سازی next/font (بدون پرش چیدمان)
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
+// فونت‌ها به‌صورت محلی سرو می‌شوند (بدون وابستگی به Google Fonts در زمان build)
+const vazirmatn = localFont({
+  src: "./fonts/Vazirmatn-var.woff2",
   variable: "--font-vazirmatn",
   display: "swap",
-  weight: ["300", "400", "500", "700", "800"],
+  weight: "100 900",
 });
 
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
+const greatVibes = localFont({
+  src: "./fonts/GreatVibes-Regular.woff2",
   variable: "--font-greatvibes",
   display: "swap",
-  weight: ["400"],
+  weight: "400",
 });
 
 // داده ساخت‌یافته سطح سایت (سئو)
