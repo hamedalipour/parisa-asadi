@@ -72,16 +72,16 @@ a:hover { color: var(--primary); }
 /* دو ستون کناری هم‌عرض تا منو دقیقاً وسط هدر قرار بگیرد */
 .nav-left { flex: 1 1 0; display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
 .nav-right { flex: 1 1 0; display: flex; align-items: center; gap: 12px; justify-content: flex-start; }
-.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-sign); font-size: 1.7rem; color: var(--primary-dark); line-height: 1; white-space: nowrap; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-sign); font-size: 1.7rem; color: #8E5140; line-height: 1; white-space: nowrap; }
 .logo span.small { font-family: var(--font); font-size: 0.6rem; color: var(--text-soft); letter-spacing: 1px; display: block; }
 .main-nav { flex: 0 0 auto; text-align: center; }
 .main-nav ul { list-style: none; display: flex; gap: 0; align-items: center; flex-wrap: nowrap; justify-content: center; }
 .main-nav a { padding: 7px 11px; border-radius: 40px; font-weight: 700; font-size: 0.88rem; color: #8F5443; white-space: nowrap; }
-.main-nav a:hover, .main-nav a.active { background: var(--primary); color: #fff; }
+.main-nav a:hover, .main-nav a.active { background: #9A5A47; color: #fff; }
 .nav-cta { display: none; }
 .nav-cta-desktop { display: flex; gap: 8px; align-items: center; }
 .nav-drawer-cta { display: none; }
-.cart-btn { position: relative; background: #fff; border: 2px solid var(--primary-light); width: 40px; height: 40px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; color: var(--primary-dark); transition: border-color 0.3s, transform 0.2s; flex-shrink: 0; }
+.cart-btn { position: relative; background: #fff; border: 2px solid var(--primary-light); width: 40px; height: 40px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; color: var(--primary-dark); transition: border-color 0.3s, transform 0.2s; flex-shrink: 0; display: grid; place-items: center; }
 .cart-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
 .cart-count { position: absolute; top: -4px; left: -4px; background: var(--primary-dark); color: #fff; font-size: 0.7rem; width: 20px; height: 20px; border-radius: 50%; display: none; align-items: center; justify-content: center; }
 .hamburger { display: none; background: none; border: none; font-size: 1.7rem; cursor: pointer; color: var(--primary-dark); }

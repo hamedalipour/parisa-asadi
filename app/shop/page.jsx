@@ -84,7 +84,7 @@ export default function ShopPage() {
                     <span className="price">
                       {fa(p.price)} <small>تومان</small>
                       <br />
-                      <del style={{ color: "#bbb", fontSize: "0.8rem", fontWeight: 400 }}>
+                      <del style={{ color: "var(--text-soft)", fontSize: "0.8rem", fontWeight: 400 }}>
                         {fa(p.oldPrice)}
                       </del>
                     </span>

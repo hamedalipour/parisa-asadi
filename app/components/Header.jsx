@@ -66,7 +66,11 @@ export default function Header({ cartCount = 0, onCartOpen }) {
               </span>
             </Link>
             <button className="cart-btn" onClick={onCartOpen} aria-label="مشاهده سبد خرید">
-              🛒
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="9" cy="20" r="1.6" />
+                <circle cx="18" cy="20" r="1.6" />
+                <path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6" />
+              </svg>
               <span className="cart-count" style={{ display: cartCount ? "flex" : "none" }}>
                 {cartCount}
               </span>
