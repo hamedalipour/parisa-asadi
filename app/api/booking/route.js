@@ -1,52 +1,44 @@
-// دریافت فرم نوبت‌دهی
-// POST /api/booking   { name, phone, service, date, msg }
-// ذخیره در .data/bookings.json + (اختیاری) اطلاع‌رسانی ربات بله
-import { NextResponse } from "next/server";
-import { appendRecord, notifyOwner } from "../../lib/store";
+// ثبت درخواست رزرو نوبت از فرم سایت
+import { query } from "@/lib/db";
+import { getSessionUser } from "@/lib/auth";
+import { notifyAdminBooking } from "@/lib/email";
+import { cleanText, normalizePhone } from "@/lib/validate";
+import { fail, ok, readJson } from "@/lib/http";
 
-export const runtime = "nodejs";
-
-// تبدیل ارقام فارسی/عربی به لاتین برای اعتبارسنجی شماره
-function toEnDigits(s = "") {
-  return s.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-}
+export const dynamic = "force-dynamic";
 
 export async function POST(req) {
+  const body = await readJson(req);
+  const name = cleanText(body?.name, 120);
+  const phone = normalizePhone(body?.phone);
+  const service = cleanText(body?.service, 190);
+  const preferredDate = cleanText(body?.date, 120);
+  const message = cleanText(body?.msg, 2000);
+
+  if (name.length < 2) return fail("نام و نام خانوادگی را وارد کنید.");
+  if (!phone) return fail("شماره تماس معتبر نیست.");
+  if (!message && !service) return fail("نوع خدمت یا توضیحات را وارد کنید.");
+
+  const user = await getSessionUser();
+  const r = await query(
+    "INSERT INTO bookings (user_id, name, phone, service, preferred_date, message) VALUES (?, ?, ?, ?, ?, ?)",
+    [user?.id || null, name, phone, service || null, preferredDate || null, message || null]
+  );
+
+  // اطلاع به مدیر (اگر SMTP تنظیم شده باشد؛ وگرنه در صف ایمیل می‌ماند)
+  await notifyAdminBooking({ name, phone, service, preferred_date: preferredDate, message }).catch((e) =>
+    console.error("booking notify:", e.message)
+  );
+
+  // اطلاع‌رسانی فوری با ربات بله (اگر تنظیم شده باشد)
   try {
-    const body = await req.json();
-    const name = String(body.name || "").trim();
-    const phone = toEnDigits(String(body.phone || "")).replace(/[\s-]/g, "");
-
-    if (name.length < 2) {
-      return NextResponse.json({ ok: false, error: "نام را کامل وارد کنید." }, { status: 400 });
-    }
-    if (!/^0\d{10}$/.test(phone)) {
-      return NextResponse.json({ ok: false, error: "شماره تماس معتبر نیست. (مثال: 09126356218)" }, { status: 400 });
-    }
-
-    const record = {
-      type: "booking",
-      name,
-      phone,
-      service: String(body.service || "").trim() || "مشخص نشده",
-      date: String(body.date || "").trim() || "مشخص نشده",
-      msg: String(body.msg || "").trim(),
-    };
-
-    // ذخیرهٔ نوبت (اگر ذخیره‌سازی در دسترس نباشد، ثبت نوبت نباید شکست بخورد)
-    try {
-      await appendRecord("bookings.json", record);
-    } catch (e) {
-      console.error("ذخیرهٔ نوبت ناموفق بود:", e?.message);
-    }
-
-    // اگر ربات بله تنظیم شده باشد، مدیر فوراً مطلع می‌شود
-    notifyOwner(
-      `🧾 درخواست نوبت جدید:\nنام: ${record.name}\nتلفن: ${record.phone}\nخدمت: ${record.service}\nتاریخ: ${record.date}\nتوضیح: ${record.msg || "—"}`
+    const { notifyOwner } = await import("@/app/lib/store");
+    await notifyOwner(
+      `🧾 درخواست نوبت جدید:\nنام: ${name}\nتلفن: ${phone}\nخدمت: ${service || "—"}\nتاریخ: ${preferredDate || "—"}\nتوضیح: ${message || "—"}`
     );
-
-    return NextResponse.json({ ok: true });
   } catch (e) {
-    return NextResponse.json({ ok: false, error: "خطای سرور. لطفاً دوباره تلاش کنید." }, { status: 500 });
+    // ربات بله اختیاری است
   }
+
+  return ok({ id: r.insertId });
 }

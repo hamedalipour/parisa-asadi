@@ -47,39 +47,8 @@ const IN_PERSON = [
   },
 ];
 
-// دوره‌های آنلاین (ضبط‌شده فارسی)
-const ONLINE = [
-  {
-    id: "o1",
-    img: "/img/unsplash-image-EfhCUc_fjrU.webp", w: 2500, h: 1667,
-    title: "دوره آنلاین آشنایی با پوست و انواع آن (فارسی)",
-    desc: "ویدیوهای ضبط‌شده به زبان فارسی؛ شناخت انواع پوست، مشکلات شایع و روتین پایه مراقبت.",
-    duration: "۸ ساعت ویدیو",
-    workload: "PT8H",
-    price: "۱,۹۰۰,۰۰۰ تومان",
-    lessons: "۴۲ درس",
-  },
-  {
-    id: "o2",
-    img: "/img/iStock-1077172296.webp", w: 1500, h: 1000,
-    title: "دوره آنلاین پاک‌سازی تخصصی (فارسی)",
-    desc: "آموزش گام‌به‌گام پاک‌سازی حرفه‌ای پوست از پایه تا پیشرفته، قابل مشاهده در هر زمان.",
-    duration: "۱۴ ساعت ویدیو",
-    workload: "PT14H",
-    price: "۲,۸۰۰,۰۰۰ تومان",
-    lessons: "۵۸ درس",
-  },
-  {
-    id: "o3",
-    img: "/img/iStock-1431679698.webp", w: 1500, h: 1000,
-    title: "دوره آنلاین میکروچنلینگ و پس‌درمانی (فارسی)",
-    desc: "ویدیوهای کامل تئوری و دموی عملی میکروچنلینگ همراه با پروتکل‌های پس‌درمانی.",
-    duration: "۱۸ ساعت ویدیو",
-    workload: "PT18H",
-    price: "۳,۹۰۰,۰۰۰ تومان",
-    lessons: "۷۱ درس",
-  },
-];
+import { ONLINE_COURSES as ONLINE } from "../data/online-courses";
+import BuyCourseButton from "@/app/components/BuyCourseButton";
 
 const courseSchema = {
   "@context": "https://schema.org",
@@ -180,7 +149,7 @@ export default function CoursesPage() {
                   <p>{c.desc}</p>
                   <div className="card-meta">
                     <span className="price">{c.price} <small>| {c.lessons} | {c.duration}</small></span>
-                    <Link href="/contact" className="btn btn-gold">خرید دوره</Link>
+                    <BuyCourseButton course={c} />
                   </div>
                 </div>
               </Reveal>

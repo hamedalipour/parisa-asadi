@@ -56,8 +56,12 @@ export default function CartDrawer({ open, onClose, onCountChange }) {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: items.map((i) => ({ id: i.id, qty: i.qty })) }),
+        body: JSON.stringify({ items: items.map((i) => ({ kind: "product", id: i.id, qty: i.qty })) }),
       });
+      if (res.status === 401) {
+        window.location.href = "/login?next=" + encodeURIComponent(window.location.pathname);
+        return;
+      }
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "خطا در ثبت سفارش.");
       // درگاه زرین‌پال یا سفارش پیامکی بله
