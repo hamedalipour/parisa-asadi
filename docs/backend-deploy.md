@@ -44,7 +44,29 @@
 
 اولین بار با موبایل ثبت‌شده در `ADMIN_PHONES` وارد `/login` شوید. سپس `/admin` باز می‌شود.
 
-## ۵) نکات مهم
+## ۵) روش واقعی استفاده‌شده (standalone، بدون npm روی هاست)
+
+روی این هاست دستور `npm install` / `next build` عملاً جواب نداد (نه Cron و نه ترمینال Node در دسترس بود و نصب از داخل virtualenv هم شکست خورد). بنابراین بیلد روی سیستم خودمان انجام می‌شود و فقط خروجی آماده آپلود می‌گردد:
+
+1. روی سیستم محلی:
+   ```
+   $env:NEXT_STANDALONE="1"; $env:NEXT_IMAGE_UNOPTIMIZED="1"; $env:NEXT_PUBLIC_SITE_URL="https://parisa-asadi.ir"
+   npx next build
+   ```
+2. پوشهٔ استقرار را بسازید: محتوای `.next/standalone` + `.next/static` (داخل `.next/static`) + `public` (داخل `public`).
+3. `node_modules` بیلد ویندوزی: پوشه‌های `sharp` و `@img` را حذف کنید (باینری لینوکسی لازم دارند و با `NEXT_IMAGE_UNOPTIMIZED=1` استفاده نمی‌شوند) و **`@swc/helpers`، `mysql2`، `nodemailer` و وابستگی‌هایشان را دستی اضافه کنید** (Next این پکیج‌ها را در خروجی standalone کپی نمی‌کند و بدون آن‌ها اپ با `Cannot find module` بالا نمی‌آید).
+4. خروجی را zip کرده و در `~/parisa-app` اکسترکت کنید؛ فایل `.env` را هم در `~/parisa-app/.env` بگذارید (Next آن را خودش می‌خواند).
+5. در *Setup Node.js App*: نسخهٔ ۲۰، حالت Production، Application root = `parisa-app`، startup file = `server.js`، دامنه = `parisa-asadi.ir`. بعد Restart.
+6. ساخت جداول: cPanel → phpMyAdmin → دیتابیس → تب Import → فایل `db/schema.sql` را وارد کنید.
+7. برای هر آپدیت بعدی: فقط فایل‌های تغییرکرده (معمولاً `.next` کامل + `server.js`) را جایگزین و Restart کنید.
+
+> نکته: ریشهٔ دامنه به همین اپ Node وصل می‌شود؛ فایل‌های PHP قبلی در `public_html` دست‌نخورده می‌مانند ولی دیگر سرو نمی‌شوند.
+
+## ۶) فعال‌سازی SSL رایگان
+
+در این هاست AutoSSL از مسیر عادی cPanel غیرفعال است (`feature autossl` خاموش) اما افزونهٔ اختصاصی میهن وب‌هاست دارد: cPanel → «رایگان SSL» → `frontend/jupiter/enableautossl/index.live.php`. با فعال‌کردن آن، گواهی Let's Encrypt حدود یک دقیقه بعد نصب می‌شود و `https` بدون هشدار کار می‌کند.
+
+## ۷) نکات مهم
 
 - هر بار کد جدید آپلود کردید: `npm install` (در صورت تغییر پکیج‌ها)، `npm run build`، سپس Restart.
 - هیچ‌وقت `.env` را در گیت نگذارید؛ متغیرها در cPanel تنظیم شوند.

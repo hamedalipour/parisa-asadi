@@ -38,4 +38,10 @@ yarn-error.log*
 .idea/
 *.log
 
+# build artifacts برای استقرار روی هاست (فقط خروجی بیلد، داخل گیت لازم نیست)
+/deploy/
+/deploy-add/
+/deploy-add.zip
+/parisa-app.zip
+
 .vercel

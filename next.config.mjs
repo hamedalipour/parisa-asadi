@@ -27,7 +27,12 @@ const nextConfig = {
   // اجازه هیدریشن React در پیش‌نمایش عمومی (دامنه *.vercel.run)
   allowedDevOrigins: ["*.vercel.run"],
 
+  // برای استقرار روی هاست Node.js (cPanel) خروجی standalone ساخته می‌شود
+  output: process.env.NEXT_STANDALONE === "1" ? "standalone" : undefined,
+
   images: {
+    // اگر sharp لینوکسی نصب نیست، تصاویر بدون بهینه‌سازی سرو می‌شوند
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "1",
     // تبدیل خودکار عکس‌های سنگین به WebP برای سرعت و سئوی بهتر
     formats: ["image/avif", "image/webp"],
     deviceSizes: [420, 640, 828, 1080, 1200, 1920],
