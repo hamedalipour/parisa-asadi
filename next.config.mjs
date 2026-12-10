@@ -30,6 +30,12 @@ const nextConfig = {
   // برای استقرار روی هاست Node.js (cPanel) خروجی standalone ساخته می‌شود
   output: process.env.NEXT_STANDALONE === "1" ? "standalone" : undefined,
 
+  // کش سمت کلاینت روتر را برای صفحات داینامیک غیرفعال می‌کند تا بعد از
+  // عملیات پنل (مثل افزودن جلسه یا «پرداخت شد») جدول‌ها بلافاصله تازه شوند
+  experimental: {
+    staleTimes: { dynamic: 0, static: 0 },
+  },
+
   images: {
     // اگر sharp لینوکسی نصب نیست، تصاویر بدون بهینه‌سازی سرو می‌شوند
     unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "1",

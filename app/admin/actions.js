@@ -33,6 +33,8 @@ export async function updateBookingStatus(formData) {
   await query("UPDATE bookings SET status = ?, admin_note = ? WHERE id = ?", [status, note || null, id]);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin");
+  // بازگشت به همان صفحه تا جدول با دادهٔ تازه دوباره رندر شود
+  redirect("/admin/bookings");
 }
 
 export async function markPaid(formData) {
@@ -42,6 +44,7 @@ export async function markPaid(formData) {
   await markOrderPaid(id, { gateway: "manual" });
   revalidatePath("/admin/orders");
   revalidatePath("/admin");
+  redirect("/admin/orders");
 }
 
 export async function addSession(formData) {
@@ -57,6 +60,7 @@ export async function addSession(formData) {
     [courseId, title, startsAt, joinUrl, note || null]
   );
   revalidatePath("/admin/courses");
+  redirect("/admin/courses");
 }
 
 export async function deleteSession(formData) {
@@ -65,6 +69,7 @@ export async function deleteSession(formData) {
   if (!id) return;
   await query("DELETE FROM course_sessions WHERE id = ?", [id]);
   revalidatePath("/admin/courses");
+  redirect("/admin/courses");
 }
 
 export async function retryEmail(formData) {
@@ -73,4 +78,5 @@ export async function retryEmail(formData) {
   if (!id) return;
   await retryOutboxEmail(id);
   revalidatePath("/admin/emails");
+  redirect("/admin/emails");
 }
