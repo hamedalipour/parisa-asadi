@@ -1,30 +1,25 @@
-// بررسی سلامت ذخیره‌سازی و وضعیت سرویس
+// بررسی سلامت سرویس و اتصال دیتابیس
 // GET /api/health
-// برمی‌گرداند: { ok, storage: "redis"|"file", redis: bool, orders: number, bookings: number, uptime: number }
-//
-// نکته: این endpoint عمومی است اما هیچ دادهٔ شخصی (نام/شماره/مبلغ) را برنمی‌گرداند —
-// فقط نوع ذخیره‌سازی و تعداد رکوردها، برای پایش سلامت.
 import { NextResponse } from "next/server";
-import { countRecords, storageMode } from "../../lib/store";
+import { query } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const mode = storageMode();
   const started = Date.now();
   try {
-    const [orders, bookings] = await Promise.all([
-      countRecords("orders.json"),
-      countRecords("bookings.json"),
-    ]);
+    const rows = await query(
+      "SELECT (SELECT COUNT(*) FROM orders) AS orders, (SELECT COUNT(*) FROM bookings) AS bookings"
+    );
+    const row = rows[0] || {};
     return NextResponse.json(
       {
         ok: true,
-        storage: mode,
-        redis: mode === "redis",
-        orders,
-        bookings,
+        storage: "mysql",
+        db: true,
+        orders: Number(row.orders || 0),
+        bookings: Number(row.bookings || 0),
         latencyMs: Date.now() - started,
         uptime: Math.round(process.uptime()),
       },
@@ -32,7 +27,13 @@ export async function GET() {
     );
   } catch (e) {
     return NextResponse.json(
-      { ok: false, storage: mode, error: "storage-unavailable" },
+      {
+        ok: false,
+        storage: "mysql",
+        db: false,
+        error: "database-unavailable",
+        latencyMs: Date.now() - started,
+      },
       { status: 503, headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
     );
   }

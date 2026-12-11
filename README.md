@@ -39,12 +39,17 @@ npm start        # اجرای نسخهٔ نهایی روی http://localhost:3000
    ✅ دیگر نیازی به ویرایش دستی ۸ صفحه نیست.
 2. **اطلاعات تماس:** شمارهٔ اصلی `09126356218` و آدرس «تهران، پونک» و اینستاگرام `parisaasadi_skincare`
    همه از فایل مرکزی `app/config.js` خوانده می‌شوند. اگر تغییری لازم شد فقط همان فایل را ویرایش کنید.
-3. **سبد خرید و پرداخت:** سمت سرور با API Route پیاده شده است: `/api/checkout` (ثبت سفارش + درگاه زرین‌پال)،
-   `/api/checkout/callback` (تأیید پرداخت) و `/api/booking` (فرم نوبت‌دهی).
+3. **حساب کاربری، سبد خرید و پرداخت:** سمت سرور با API Route و دیتابیس **MySQL** پیاده شده است:
+   `/api/auth/*` (ورود با موبایل + کد پیامکی)، `/api/checkout` (ثبت سفارش + درگاه زرین‌پال)،
+   `/api/payment/callback` (تأیید پرداخت) و `/api/booking` (فرم نوبت‌دهی).
    تنظیمات از `.env` خوانده می‌شود (نمونه: `.env.example`):
-   - `ZARINPAL_MERCHANT_ID` = شناسهٔ پذیرندگی زرین‌پال. اگر خالی باشد، سفارش به‌جای درگاه با پیام «بله» به شمارهٔ کلینیک ارسال می‌شود.
-   - `ORDER_SECRET` = کلید امضای سفارش (HMAC). اگر خالی باشد از `ZARINPAL_MERCHANT_ID` استفاده می‌شود.
-   - `BALE_BOT_TOKEN` و `BALE_CHAT_ID` = (اختیاری) اطلاع‌رسانی لحظه‌ای سفارش/نوبت به مدیر با ربات بله.
+   - `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME` = اتصال MySQL.
+   - `SESSION_SECRET` و `OTP_PEPPER` = کلیدهای امضای کوکی ورود و هش کد یکبارمصرف.
+   - `FARAZSMS_API_KEY`/`FARAZSMS_LINE`/`FARAZSMS_PATTERN_CODE` = ارسال کد ورود با پترن فراز اس‌ام‌اس.
+     تا وقتی `SMS_DEV_MODE=1` باشد، کد در پاسخ API برگردانده می‌شود (فقط برای تست).
+   - `ZARINPAL_MERCHANT_ID` = شناسهٔ پذیرندگی زرین‌پال. اگر خالی باشد، سفارش با پیام «بله» به شمارهٔ کلینیک ارسال می‌شود.
+   - `SMTP_HOST`/`SMTP_USER`/`SMTP_PASS`/`SMTP_FROM` = ارسال ایمیل لینک جلسه‌ها و اطلاع‌رسانی مدیر.
+   - `ADMIN_PHONES` = شماره‌های مدیر (با کاما) برای دسترسی به `/admin`.
 4. **تکمیل تصاویر:** عکس‌های کارت دوره‌ها و برخی بخش‌ها فعلاً از استوک استفاده می‌کنند؛
    می‌توانید عکس‌های واقعی‌تر جایگزین کنید (فایل را در `public/img/` بگذارید و مسیر را تغییر دهید).
 
@@ -94,49 +99,20 @@ gh repo create parisa-asadi --public --source=. --push
 سپس در Vercel: **Add New → Project → Import** همان ریپو، یا در `Settings → Git` متصل کنید.
 با هر `git push` روی `main`، دیپلوی خودکار انجام می‌شود.
 
-### ⚠️ نکتهٔ مهم دربارهٔ ذخیره‌سازی روی Vercel
-پوشهٔ فایل‌سیستم روی Vercel **موقتی** است و بین دو درخواست پاک می‌شود.
-به همین دلیل:
-- مبلغ سفارش در **توکن امضاشده (HMAC)** داخل callback URL قرار می‌گیرد
-  (`app/lib/orderToken.js`) — بنابراین تأیید پرداخت حتی بدون دیتابیس هم درست کار می‌کند.
-- برای نگهداری دائمی سفارش‌ها و نوبت‌ها، متغیرهای زیر را در Vercel ست کنید تا
-  ذخیره‌سازی از فایل به **Upstash Redis** منتقل شود (`app/lib/store.js`):
-  ```
-  UPSTASH_REDIS_REST_URL
-  UPSTASH_REDIS_REST_TOKEN
-  ```
-  بدون این مقادیر، سایت کار می‌کند ولی سابقهٔ سفارش‌ها ممکن است بین درخواست‌ها از بین برود.
-  برای فعال‌سازی: [upstash.com](https://upstash.com) → ایجاد دیتابیس → کپی REST URL و Token.
+### 🗄 ذخیره‌سازی داده‌ها (MySQL)
+همهٔ داده‌ها (کاربر، سفارش، نوبت، دسترسی دوره، صف ایمیل) در **MySQL** نگهداری می‌شوند —
+`lib/db.js` (pool) و `db/schema.sql` (۹ جدول). روی هاست cPanel، دیتابیس را از
+*MySQL Databases* بسازید، کاربر را با دسترسی کامل وصل کنید و `db/schema.sql` را از
+phpMyAdmin → Import وارد کنید. جزئیات کامل: `docs/backend-deploy.md`.
 
-#### پیکربندی Upstash از طریق Vercel Marketplace (پیشنهادی)
-به‌جای ساخت دستی دیتابیس، از اینتگریشن رسمی Vercel استفاده کنید:
-```bash
-# ۱) نصب اینتگریشن (یک‌بار — تعهدات را در مرورگر می‌پذیرید)
-vercel integration add upstash/upstash-kv --name parisa-asadi-kv --plan free --environment production
+> اتصال‌ها با `SET time_zone = '+00:00'` باز می‌شوند و همهٔ زمان‌ها UTC ذخیره و با
+> `Asia/Tehran` نمایش داده می‌شوند (`lib/format.js`).
 
-# ۲) اتصال به پروژه و ساخت دیتابیس رایگان
-vercel integration resource create upstash/upstash-kv --name parisa-asadi-kv --plan free --environment production
-```
-سپس متغیرهای زیر را **دقیقاً با همین نام‌ها** ست کنید
-(نام پیش‌فرض Marketplace پسوند اضافه دارد و کد آن را نمی‌خواند):
-```bash
-vercel env add UPSTASH_REDIS_REST_URL production
-vercel env add UPSTASH_REDIS_REST_TOKEN production
-```
-
-> ⚠️ **نکتهٔ فنی مهم:** در Next.js 14 تابع `fetch` به‌صورت پیش‌فرض `force-cache` است.
-> اگر این گزینه روی درخواست‌های Redis تنظیم نشود، پاسخ کش می‌شود و سفارش‌های
-> ثبت‌شده هرگز دیده نمی‌شوند. کد `app/lib/store.js` همیشه `cache: "no-store"` می‌گذارد —
-> اگر لایهٔ Redis را تغییر دادید، این مورد را فراموش نکنید.
-
-#### بررسی سلامت ذخیره‌سازی
+#### بررسی سلامت دیتابیس
 ```bash
 curl https://<your-domain>/api/health
-# { "ok": true, "storage": "redis", "redis": true, "orders": 0, "bookings": 0, ... }
+# { "ok": true, "storage": "mysql", "db": true, "orders": 0, "bookings": 0, ... }
 ```
-اگر `storage` برابر `file` باشد یعنی متغیرهای Redis ست نشده‌اند.
-تست خودکار پایداری هم در `node scripts/smoke-test.mjs` انجام می‌شود
-(ثبت نوبت ← شمارش باید یکی بیشتر شود).
 
 ---
 
@@ -145,11 +121,20 @@ curl https://<your-domain>/api/health
 app/
   config.js              ← آدرس سایت، شماره تماس، لینک‌های شبکهٔ اجتماعی (منبع واحد)
   data/products*.js      ← منبع واحد محصولات (فروشگاه + محاسبهٔ قیمت سمت سرور)
-  lib/store.js           ← ذخیره‌سازی سفارش/نوبت (Redis یا فایل)
-  lib/orderToken.js      ← توکن امضاشدهٔ سفارش (HMAC-SHA256)
+  api/auth/              ← ورود/خروج با موبایل و کد پیامکی
   api/checkout/          ← ثبت سفارش + درگاه زرین‌پال
+  api/payment/callback/  ← تأیید پرداخت زرین‌پال (MySQL)
   api/booking/           ← فرم نوبت‌دهی
-  api/health/            ← بررسی سلامت ذخیره‌سازی (redis یا file)
+  api/health/            ← بررسی سلامت دیتابیس
+  admin/                 ← پنل مدیریت (نوبت‌ها، سفارش‌ها، دوره‌ها، ایمیل‌ها)
+  profile/               ← حساب کاربری، سفارش‌ها و دوره‌های خریداری‌شده
+lib/
+  db.js                  ← اتصال MySQL + تراکنش
+  auth.js                ← کوکی نشست امضاشده (HMAC)
+  otp.js                 ← ساخت/بررسی کد یکبارمصرف
+  orders.js              ← سفارش، نهایی‌سازی پرداخت، ثبت دسترسی دوره
+  email.js               ← ارسال ایمیل و صف ایمیل (email_outbox)
+db/schema.sql            ← ساخت ۹ جدول MySQL
 scripts/
   optimize-images.mjs    ← فشرده‌سازی تصاویر + به‌روزرسانی ارجاع‌ها
   smoke-test.mjs         ← تست خودکار مسیرها، APIها و پایداری ذخیره‌سازی
